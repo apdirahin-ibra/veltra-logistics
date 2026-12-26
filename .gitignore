@@ -1,0 +1,14 @@
+node_modules
+dist
+*.log
+.vite
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local map experiments. The site requests its satellite imagery at runtime.
+/artwork/satellite/
+/artwork/previous-zoom/
+/artwork/level-*.jpg
+/public/zoom/
