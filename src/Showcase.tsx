@@ -2,6 +2,7 @@ import { useState, type ReactNode, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, PackageSearch } from 'lucide-react'
 import type { Open } from './Dialogs'
 import { modes, services } from './logistics'
+import { publicAsset } from './assets'
 
 const fleet = [
   {
@@ -60,7 +61,7 @@ export function Bento({ open }: { open: Open }) {
             <span className="arrow">
               <ArrowUpRight size={19} />
             </span>
-            <img loading="lazy" src={'/' + image + '.webp'} alt="" />
+            <img loading="lazy" src={publicAsset(image + '.webp')} alt="" />
           </button>
         ))}
       </div>
@@ -104,7 +105,7 @@ export function Stories({ open }: { open: Open }) {
         </h2>
         <div className="story-grid reveal">
           <div className="story-image">
-            <img key={image} alt="" loading="lazy" src={'/' + image + '.webp'} />
+            <img key={image} alt="" loading="lazy" src={publicAsset(image + '.webp')} />
           </div>
           <div className="story-copy">
             <div aria-live="polite" key={name}>

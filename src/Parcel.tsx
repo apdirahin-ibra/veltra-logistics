@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react'
 import { ArrowUp, Umbrella, Wine } from 'lucide-react'
+import { publicAsset } from './assets'
 import './parcel.css'
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
@@ -66,7 +67,7 @@ export default function Parcel() {
         <div className="face front">
           <div className="flap" />
           <div className="box-logo">
-            <img src="/veltra.svg" alt="" />
+            <img src={publicAsset('veltra.svg')} alt="" />
             Veltra
           </div>
           <div className="symbols">

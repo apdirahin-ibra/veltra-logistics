@@ -3,6 +3,7 @@ import { ArrowUpRight, Plus, Truck, Ship, Plane, MapPinned, PackageCheck } from 
 import { cities, lanes, modes, type Mode } from './logistics'
 import type { Open } from './Dialogs'
 import { clamp, ease, useChapter } from './motion'
+import { publicAsset } from './assets'
 
 export function Overview() {
   return (
@@ -22,7 +23,7 @@ export function Overview() {
         </p>
       </div>
       <div className="seascape reveal">
-        <img src="/port.webp" alt="Container ship crossing open water" loading="lazy" />
+        <img src={publicAsset('port.webp')} alt="Container ship crossing open water" loading="lazy" />
         <div>
           <MapPinned size={18} />
           Singapore to Mombasa
@@ -101,7 +102,7 @@ export function Fleet({ open }: { open: Open }) {
             Built to move<span>.</span>
           </h2>
           <div className="road">
-            <img src="/truck.webp" loading="lazy" alt="Veltra long-haul truck" />
+            <img src={publicAsset('truck.webp')} loading="lazy" alt="Veltra long-haul truck" />
           </div>
         </div>
         <div className="wrap">
@@ -163,7 +164,7 @@ export function Industries({ open }: { open: Open }) {
           <img
             key={picture}
             loading="lazy"
-            src={'/' + picture + '.webp'}
+            src={publicAsset(picture + '.webp')}
             alt={alt}
             aria-hidden={index !== i}
             className={i === index ? 'current' : ''}

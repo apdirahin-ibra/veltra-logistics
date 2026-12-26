@@ -15,6 +15,7 @@ import {
   Calculator,
 } from 'lucide-react'
 import { modes, services } from './logistics'
+import { publicAsset } from './assets'
 import { Dialog, TrackingForm, type View, type Open } from './Dialogs'
 import Network from './Network'
 import Parcel from './Parcel'
@@ -77,7 +78,7 @@ const questions = [
 function Logo() {
   return (
     <a className="logo" href="#home" aria-label="Veltra home">
-      <img src="/veltra.svg" alt="" />
+      <img src={publicAsset('veltra.svg')} alt="" />
       Veltra
     </a>
   )
@@ -244,7 +245,7 @@ function App() {
         <section className="wrap cards" id="services" aria-label="Freight services">
           {modes.map((mode) => (
             <button key={mode} className="card" onClick={() => open({ type: 'detail', mode })}>
-              <img alt="" src={'/' + mode.toLowerCase() + '.webp'} />
+              <img alt="" src={publicAsset(mode.toLowerCase() + '.webp')} />
               <span className="card-label">{services[mode].title}</span>
               <span className="arrow">
                 <ArrowUpRight size={21} />

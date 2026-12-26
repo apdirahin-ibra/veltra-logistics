@@ -3,6 +3,7 @@ import { ArrowDown, CircleCheck, LocateFixed } from 'lucide-react'
 import { clamp, ease, useChapter } from './motion'
 
 import { delivery } from './delivery'
+import { publicAsset } from './assets'
 
 const places = [
   [4, 'Africa'],
@@ -256,7 +257,7 @@ export default function Satellite({ chapter, globe, journey, origin }: Props) {
       />
       <img
         className="street"
-        src="/hodan.webp"
+        src={publicAsset('hodan.webp')}
         loading="lazy"
         alt="Illustration of a Veltra van on a street in Hodan, Mogadishu"
       />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { publicAsset } from './assets'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleDot, ScanLine, X } from 'lucide-react'
 import {
   cities,
@@ -232,7 +233,7 @@ export function Dialog({ view, close, open }: { view: View; close: () => void; o
           <Quote initial={view.mode} />
         ) : (
           <>
-            <img className="cover" src={'/' + view.mode.toLowerCase() + '.webp'} alt="" />
+            <img className="cover" src={publicAsset(view.mode.toLowerCase() + '.webp')} alt="" />
             <div className="eyebrow">Our services</div>
             <h2>{services[view.mode].title}</h2>
             <p>{services[view.mode].text}</p>

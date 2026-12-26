@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Rotate3d } from 'lucide-react'
 import * as T from 'three'
 import { makeCargo } from './container'
+import { publicAsset } from './assets'
 
 export default function Cargo() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -136,7 +137,7 @@ export default function Cargo() {
         aria-label="Veltra freight container. Drag or use the left and right arrows to rotate. Press Home to reset."
       />
       {failed ? (
-        <img className="fallback" src="/ocean.webp" alt="Containers aboard a cargo ship" />
+        <img className="fallback" src={publicAsset('ocean.webp')} alt="Containers aboard a cargo ship" />
       ) : (
         <span className="drag">
           <Rotate3d size={20} strokeWidth={1.5} /> Drag to rotate
